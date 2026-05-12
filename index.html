@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Astro Mukesh Joshi | Vedic Astrologer – Sikar, Rajasthan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-dim: #7a6230;
+    --deep: #05030f;
+    --deep2: #0c0820;
+    --ink: #1a1030;
+    --parchment: #f7edd8;
+    --crimson: #8b1a2f;
+    --violet: #2d1b69;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* STARS BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 25%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 20% 75%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 55%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 35%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 5% 90%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 5%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 55% 85%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 50%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 45%, rgba(255,255,255,0.7) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(5,3,15,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-mandala {
+    position: absolute;
+    width: 700px; height: 700px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.06;
+    animation: spin-slow 120s linear infinite;
+  }
+
+  @keyframes spin-slow { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .hero-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+    padding: 0.4rem 1.5rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.1;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1s 0.2s ease both;
+    text-shadow: 0 0 60px rgba(201,168,76,0.4);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s 0.35s ease both;
+    opacity: 0.85;
+  }
+
+  .hero-desc {
+    font-size: 1.25rem;
+    font-style: italic;
+    color: rgba(247,237,216,0.7);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .hero-location {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 3rem;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 1s 0.7s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--deep);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 30px rgba(201,168,76,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(201,168,76,0.5); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--gold-dim);
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0 3rem; margin: 1rem 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold-dim), transparent); }
+  .divider-sym { color: var(--gold); font-size: 1.2rem; }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .section-tag {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+    color: var(--gold-light);
+    line-height: 1.2;
+  }
+  .section-line {
+    width: 80px; height: 2px;
+    background: linear-gradient(to right, var(--gold-dim), var(--gold), var(--gold-dim));
+    margin: 1.5rem auto 0;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), rgba(45,27,105,0.15));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,168,76,0.5);
+    box-shadow: 0 20px 60px rgba(201,168,76,0.1);
+  }
+
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(201,168,76,0.5));
+  }
+
+  .service-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+
+  .service-desc {
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(247,237,216,0.65);
+    line-height: 1.7;
+  }
+
+  /* ABOUT */
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-symbol {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-ring {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .about-ring::before {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .about-ring::after {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,168,76,0.1);
+  }
+  .about-om {
+    font-size: 6rem;
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(201,168,76,0.6);
+    z-index: 1;
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { text-shadow: 0 0 40px rgba(201,168,76,0.6); }
+    50% { text-shadow: 0 0 80px rgba(201,168,76,0.9), 0 0 120px rgba(201,168,76,0.4); }
+  }
+
+  .about-text h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+  .about-text p {
+    font-size: 1.15rem;
+    color: rgba(247,237,216,0.75);
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .about-stats {
+    display: flex; gap: 2.5rem; margin-top: 2.5rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(247,237,216,0.5);
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  /* ZODIAC STRIP */
+  .zodiac-strip {
+    background: rgba(201,168,76,0.04);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 1.5rem 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+  .zodiac-track {
+    display: flex;
+    gap: 3rem;
+    animation: scroll-left 30s linear infinite;
+    width: max-content;
+  }
+  @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .zodiac-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    white-space: nowrap;
+  }
+  .zodiac-item span:first-child { font-size: 1.4rem; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .testimonial-card {
+    background: linear-gradient(135deg, rgba(45,27,105,0.2), rgba(5,3,15,0.6));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    padding: 2rem 1.8rem;
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.25;
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: rgba(247,237,216,0.7);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .testimonial-city {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    color: rgba(247,237,216,0.4);
+    margin-top: 0.2rem;
+    letter-spacing: 0.1em;
+  }
+  .stars { color: var(--gold); margin-bottom: 1rem; font-size: 0.9rem; }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+  .contact-info p {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(247,237,216,0.65);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-item-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .contact-item-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+  }
+  .contact-item-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    margin-bottom: 0.2rem;
+  }
+  .contact-item-value {
+    color: var(--parchment);
+    font-size: 1rem;
+  }
+  .contact-item-value a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .contact-item-value a:hover { text-decoration: underline; }
+
+  /* FORM */
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px;
+    padding: 0.85rem 1rem;
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: rgba(201,168,76,0.5);
+  }
+  .form-select { appearance: none; cursor: pointer; }
+  .form-textarea { min-height: 120px; resize: vertical; }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(247,237,216,0.3); }
+  .form-select option { background: var(--ink); color: var(--parchment); }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: rgba(5,3,15,0.9);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline {
+    font-style: italic;
+    color: rgba(247,237,216,0.4);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .footer-copy {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: rgba(247,237,216,0.25);
+    text-transform: uppercase;
+  }
+
+  /* FLOATING PLANETS */
+  .planet {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: float-planet 20s ease-in-out infinite;
+  }
+  .planet-1 {
+    width: 300px; height: 300px;
+    top: -100px; right: -100px;
+    background: radial-gradient(circle at 35% 35%, rgba(139,26,47,0.15), transparent 70%);
+    animation-duration: 25s;
+  }
+  .planet-2 {
+    width: 200px; height: 200px;
+    bottom: 20%; left: -80px;
+    background: radial-gradient(circle at 60% 40%, rgba(45,27,105,0.2), transparent 70%);
+    animation-duration: 18s;
+    animation-delay: -8s;
+  }
+  @keyframes float-planet {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.05); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-ring { width: 200px; height: 200px; }
+    .about-om { font-size: 4rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero { padding: 6rem 1.5rem 4rem; }
+    .hero-mandala { width: 400px; height: 400px; }
+  }
+
+  /* SERVICE CARD TAP HINT */
+  .card-tap-hint {
+    margin-top: 1.2rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .service-card:hover .card-tap-hint { color: var(--gold); }
+  .service-card { cursor: pointer; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(5,3,15,0.85);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal-box {
+    background: linear-gradient(160deg, #0e0a22, #1a1035);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 6px;
+    padding: 3rem 2.5rem 2.5rem;
+    max-width: 560px;
+    width: 100%;
+    position: relative;
+    animation: modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    background: none; border: none;
+    color: var(--gold-dim);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--gold); }
+
+  .modal-icon { font-size: 3.5rem; text-align: center; margin-bottom: 1rem; }
+
+  .modal-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .modal-divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 1.5rem;
+  }
+
+  .modal-body {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(247,237,216,0.75);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .modal-points {
+    list-style: none;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .modal-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 1rem;
+    color: rgba(247,237,216,0.8);
+    line-height: 1.6;
+  }
+  .modal-points li::before {
+    content: '✦';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    font-size: 0.7rem;
+  }
+
+  .modal-cta {
+    display: block;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="planet planet-1"></div>
+<div class="planet planet-2"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">☽ Astro Mukesh</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="hero-mandala" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="240" stroke="#c9a84c" stroke-width="0.5"/>
+    <circle cx="250" cy="250" r="200" stroke="#c9a84c" stroke-width="0.5" stroke-dasharray="4 8"/>
+    <circle cx="250" cy="250" r="160" stroke="#c9a84c" stroke-width="0.5"/>
+    <circle cx="250" cy="250" r="120" stroke="#c9a84c" stroke-width="0.5" stroke-dasharray="2 6"/>
+    <circle cx="250" cy="250" r="80" stroke="#c9a84c" stroke-width="0.5"/>
+    <!-- 12 petals -->
+    <g stroke="#c9a84c" stroke-width="0.5">
+      <line x1="250" y1="10" x2="250" y2="490"/>
+      <line x1="10" y1="250" x2="490" y2="250"/>
+      <line x1="73" y1="73" x2="427" y2="427"/>
+      <line x1="427" y1="73" x2="73" y2="427"/>
+      <line x1="37" y1="160" x2="463" y2="340"/>
+      <line x1="37" y1="340" x2="463" y2="160"/>
+      <line x1="160" y1="37" x2="340" y2="463"/>
+      <line x1="340" y1="37" x2="160" y2="463"/>
+    </g>
+    <polygon points="250,50 290,190 430,190 320,270 360,410 250,330 140,410 180,270 70,190 210,190" stroke="#c9a84c" stroke-width="0.5" fill="none"/>
+  </svg>
+  <div class="hero-glow"></div>
+
+  <div class="hero-badge">✦ Vedic Astrology & Spiritual Guidance ✦</div>
+  <h1 class="hero-title">Pandit Mukesh Joshi</h1>
+  <div class="hero-subtitle">Jyotish Acharya</div>
+  <p class="hero-desc">Unlock the secrets of the cosmos. Let the ancient wisdom of Vedic astrology illuminate your path, reveal your destiny, and bring clarity to life's deepest questions.</p>
+  <div class="hero-location">📍 Jaipur, Rajasthan, India</div>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Book a Consultation</a>
+    <a href="#services" class="btn-outline">Explore Services</a>
+  </div>
+</div>
+
+<!-- ZODIAC STRIP -->
+<div class="zodiac-strip">
+  <div class="zodiac-track">
+    <div class="zodiac-item"><span>♈</span><span>Aries</span></div>
+    <div class="zodiac-item"><span>♉</span><span>Taurus</span></div>
+    <div class="zodiac-item"><span>♊</span><span>Gemini</span></div>
+    <div class="zodiac-item"><span>♋</span><span>Cancer</span></div>
+    <div class="zodiac-item"><span>♌</span><span>Leo</span></div>
+    <div class="zodiac-item"><span>♍</span><span>Virgo</span></div>
+    <div class="zodiac-item"><span>♎</span><span>Libra</span></div>
+    <div class="zodiac-item"><span>♏</span><span>Scorpio</span></div>
+    <div class="zodiac-item"><span>♐</span><span>Sagittarius</span></div>
+    <div class="zodiac-item"><span>♑</span><span>Capricorn</span></div>
+    <div class="zodiac-item"><span>♒</span><span>Aquarius</span></div>
+    <div class="zodiac-item"><span>♓</span><span>Pisces</span></div>
+    <!-- repeat for seamless scroll -->
+    <div class="zodiac-item"><span>♈</span><span>Aries</span></div>
+    <div class="zodiac-item"><span>♉</span><span>Taurus</span></div>
+    <div class="zodiac-item"><span>♊</span><span>Gemini</span></div>
+    <div class="zodiac-item"><span>♋</span><span>Cancer</span></div>
+    <div class="zodiac-item"><span>♌</span><span>Leo</span></div>
+    <div class="zodiac-item"><span>♍</span><span>Virgo</span></div>
+    <div class="zodiac-item"><span>♎</span><span>Libra</span></div>
+    <div class="zodiac-item"><span>♏</span><span>Scorpio</span></div>
+    <div class="zodiac-item"><span>♐</span><span>Sagittarius</span></div>
+    <div class="zodiac-item"><span>♑</span><span>Capricorn</span></div>
+    <div class="zodiac-item"><span>♒</span><span>Aquarius</span></div>
+    <div class="zodiac-item"><span>♓</span><span>Pisces</span></div>
+  </div>
+</div>
+
+<!-- SERVICE MODAL -->
+<div id="serviceModal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-icon" id="modalIcon"></div>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <div class="modal-divider"></div>
+    <p class="modal-body" id="modalBody"></p>
+    <ul class="modal-points" id="modalPoints"></ul>
+    <a id="modalWhatsApp" href="https://wa.me/919509672387" target="_blank" class="btn-primary modal-cta">💬 Book This Service on WhatsApp</a>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <span class="section-tag">✦ What I Offer ✦</span>
+    <h2 class="section-title">Sacred Astrological Services</h2>
+    <div class="section-line"></div>
+    <p style="margin-top:1rem;font-style:italic;color:rgba(247,237,216,0.5);font-size:1rem;">Tap any service to learn more</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" onclick="openModal('kundali')">
+      <span class="service-icon">🪐</span>
+      <div class="service-name">Kundali Analysis</div>
+      <p class="service-desc">Deep reading of your birth chart — planets, houses, doshas, and yogas — to reveal your life's purpose and challenges.</p>
+      <div class="card-tap-hint">Tap to know more →</div>
+    </div>
+    <div class="service-card" onclick="openModal('marriage')">
+      <span class="service-icon">💍</span>
+      <div class="service-name">Marriage Matching</div>
+      <p class="service-desc">Kundali Milan & Guna matching for compatible, harmonious unions blessed by the stars.</p>
+      <div class="card-tap-hint">Tap to know more →</div>
+    </div>
+    <div class="service-card" onclick="openModal('career')">
+      <span class="service-icon">💼</span>
+      <div class="service-name">Career & Finance</div>
+      <p class="service-desc">Discover your most auspicious career paths and financial timing through planetary Dashas and transits.</p>
+      <div class="card-tap-hint">Tap to know more →</div>
+    </div>
+    <div class="service-card" onclick="openModal('health')">
+      <span class="service-icon">🏥</span>
+      <div class="service-name">Health Astrology</div>
+      <p class="service-desc">Identify health vulnerabilities indicated in your chart and receive guidance through remedies and muhurtas.</p>
+      <div class="card-tap-hint">Tap to know more →</div>
+    </div>
+    <div class="service-card" onclick="openModal('vastu')">
+      <span class="service-icon">🕉️</span>
+      <div class="service-name">Vastu Shastra</div>
+      <p class="service-desc">Align your home or office with cosmic energies for prosperity, peace, and positive vibrations.</p>
+      <div class="card-tap-hint">Tap to know more →</div>
+    </div>
+    <div class="service-card" onclick="openModal('gemstone')">
+      <span class="service-icon">💎</span>
+      <div class="service-name">Gemstone Advice</div>
+      <p class="service-desc">Personalized gemstone recommendations to strengthen planetary energies and attract abundance.</p>
+      <div class="card-tap-hint">Tap to know more →</div>
+    </div>
+    <div class="service-card" onclick="openModal('puja')">
+      <span class="service-icon">📿</span>
+      <div class="service-name">Puja & Remedies</div>
+      <p class="service-desc">Tailored mantras, yantras, and ritual remedies to pacify malefic planets and enhance positive ones.</p>
+      <div class="card-tap-hint">Tap to know more →</div>
+    </div>
+    <div class="service-card" onclick="openModal('annual')">
+      <span class="service-icon">🌙</span>
+      <div class="service-name">Annual Predictions</div>
+      <p class="service-desc">Yearly Varshaphal reading to prepare you for the year ahead with confidence and awareness.</p>
+      <div class="card-tap-hint">Tap to know more →</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <span class="divider-sym">✦ ☽ ✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-symbol">
+      <div class="about-ring">
+        <div class="about-om">ॐ</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-tag">✦ About The Astrologer ✦</span>
+      <h3>Pandit Mukesh Joshi</h3>
+      <p>A devoted practitioner of Vedic astrology rooted in the sacred soil of Rajasthan, Pandit Mukesh Joshi brings decades of deep study and spiritual practice to every consultation.</p>
+      <p>Trained in the classical traditions of Parashari and Jaimini systems, he combines ancient Jyotish wisdom with compassionate insight — offering not just predictions, but guidance, remedies, and genuine peace of mind.</p>
+      <p>Based in Sikar, Rajasthan, he has helped thousands of families navigate life's most important decisions — marriage, career, health, and spiritual growth — through the timeless lens of the stars.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num">20+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">5000+</span>
+          <span class="stat-label">Consultations</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">12</span>
+          <span class="stat-label">Specializations</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <span class="divider-sym">✦ ☀ ✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header">
+    <span class="section-tag">✦ What Seekers Say ✦</span>
+    <h2 class="section-title">Voices of Transformation</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Pandit ji's Kundali reading was incredibly accurate. He predicted my job change months before it happened. His guidance on remedies truly transformed my career path.</p>
+      <div class="testimonial-author">Ramesh Sharma</div>
+      <div class="testimonial-city">Jaipur, Rajasthan</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">We consulted Mukesh ji for our son's marriage matching. His thorough analysis and warm guidance gave our family complete confidence. The match has been blessed!</p>
+      <div class="testimonial-author">Sunita Agarwal</div>
+      <div class="testimonial-city">Sikar, Rajasthan</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">His Vastu consultation transformed our home's energy. Within months, financial stress eased and peace returned to our household. Deeply grateful for his wisdom.</p>
+      <div class="testimonial-author">Vikram Choudhary</div>
+      <div class="testimonial-city">Jodhpur, Rajasthan</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <span class="divider-sym">✦ ♃ ✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-tag">✦ Seek Guidance ✦</span>
+    <h2 class="section-title">Begin Your Cosmic Journey</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h3>Connect with Pandit Mukesh Joshi</h3>
+      <p>Every consultation is personal, confidential, and conducted with the utmost care and integrity. Reach out through any of the channels below.</p>
+      <div class="contact-item">
+        <span class="contact-item-icon">📧</span>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value"><a href="https://mail.google.com/mail/?view=cm&to=astromukeshjoshi@gmail.com" target="_blank">astromukeshjoshi@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">📱</span>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Mobile / WhatsApp</div>
+          <div class="contact-item-value"><a href="https://wa.me/919509672387" target="_blank">+91 95096 72387 (WhatsApp)</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">📍</span>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">Jaipur, Rajasthan, India</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">🕐</span>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Consultation Hours</div>
+          <div class="contact-item-value">Daily: 9:00 AM – 7:00 PM IST</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">🌐</span>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Consultations</div>
+          <div class="contact-item-value">In-Person & Online Available</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label class="form-label">Your Full Name</label>
+        <input class="form-input" type="text" placeholder="e.g. Rahul Sharma" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="your@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service Required</label>
+        <select class="form-select">
+          <option value="">— Select a Service —</option>
+          <option>Kundali Analysis</option>
+          <option>Marriage Matching</option>
+          <option>Career & Finance</option>
+          <option>Health Astrology</option>
+          <option>Vastu Shastra</option>
+          <option>Gemstone Advice</option>
+          <option>Puja & Remedies</option>
+          <option>Annual Predictions</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Message</label>
+        <textarea class="form-textarea" placeholder="Share your question or concern…"></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="border:none;cursor:pointer;font-size:0.85rem;">✦ Send Enquiry ✦</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">☽ Astro Mukesh Joshi ✦</div>
+  <div class="footer-tagline">"The stars incline, they do not compel — wisdom lights the way."</div>
+  <div class="footer-copy">© 2026 Pandit Mukesh Joshi · Jaipur, Rajasthan · All Rights Reserved</div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/919509672387" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="white">
+    <path d="M16 0C7.163 0 0 7.163 0 16c0 2.833.738 5.49 2.031 7.8L0 32l8.432-2.008A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.77-1.854l-.486-.29-5.003 1.193 1.215-4.87-.317-.5A13.267 13.267 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.87c-.398-.2-2.355-1.163-2.72-1.295-.366-.133-.632-.2-.898.2-.266.398-1.03 1.295-1.263 1.562-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.203-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.233-.398-.025-.614.175-.812.18-.178.398-.465.598-.698.2-.232.265-.398.398-.664.133-.266.066-.499-.033-.698-.1-.2-.898-2.164-1.23-2.963-.324-.778-.654-.673-.898-.686l-.765-.013c-.266 0-.698.1-1.064.499-.366.398-1.396 1.363-1.396 3.327s1.43 3.86 1.629 4.127c.2.266 2.813 4.295 6.815 6.026.953.411 1.696.657 2.276.841.956.304 1.826.261 2.514.158.767-.114 2.355-.963 2.688-1.893.333-.93.333-1.727.233-1.893-.1-.166-.366-.266-.764-.465z"/>
+  </svg>
+</a>
+
+<style>
+.whatsapp-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  background: #25D366;
+  border-radius: 50%;
+  width: 60px; height: 60px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: wa-pulse 2.5s ease-in-out infinite;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(37,211,102,0.7);
+}
+@keyframes wa-pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+  50% { box-shadow: 0 4px 40px rgba(37,211,102,0.8), 0 0 0 8px rgba(37,211,102,0.15); }
+}
+</style>
+
+<script>
+  // SERVICE DATA
+  const services = {
+    kundali: {
+      icon: '🪐',
+      title: 'Kundali Analysis',
+      body: 'Your birth chart (Kundali) is a cosmic blueprint of your entire life. Pandit Mukesh Joshi provides a thorough reading of every planet, house, and yoga to illuminate your destiny.',
+      points: [
+        'Complete analysis of all 12 houses and planetary positions',
+        'Identification of Doshas — Mangal, Kaal Sarp, Pitru Dosha',
+        'Dasha & Antardasha period predictions',
+        'Remedies to neutralize negative planetary influences',
+        'Life purpose, strengths, and karmic patterns revealed',
+        'Online or in-person consultation available'
+      ]
+    },
+    marriage: {
+      icon: '💍',
+      title: 'Marriage Matching',
+      body: 'A sacred and detailed Kundali Milan to ensure lifelong compatibility, happiness, and spiritual harmony between bride and groom.',
+      points: [
+        'Ashtakoota Guna Milan — 36-point compatibility scoring',
+        'Mangal Dosha check and cancellation analysis',
+        'Navamsa chart compatibility for deep soulmate connection',
+        'Timing of marriage through Dasha analysis',
+        'Remedies if compatibility score is low',
+        'Muhurta (auspicious date) selection for wedding'
+      ]
+    },
+    career: {
+      icon: '💼',
+      title: 'Career & Finance',
+      body: 'Discover which career fields the stars have aligned for you, and when the most powerful periods for financial growth and professional success will arrive.',
+      points: [
+        'Career-suited fields based on 10th house and its lord',
+        'Business vs service — which path is written in your stars',
+        'Financial gains & losses timing via planetary transits',
+        'Best periods to start a business, job change, or investment',
+        'Wealth yogas (Dhana Yoga) in your chart revealed',
+        'Remedies to attract abundance and remove financial blocks'
+      ]
+    },
+    health: {
+      icon: '🏥',
+      title: 'Health Astrology',
+      body: 'The planets reveal health vulnerabilities long before they manifest. Pandit ji identifies potential health concerns and prescribes astrological remedies for protection and healing.',
+      points: [
+        '6th house and its lord analysis for chronic health patterns',
+        'Planet–organ relationships decoded from your chart',
+        'Periods of vulnerability and periods of strength identified',
+        'Auspicious muhurta for surgeries or major medical decisions',
+        'Ayurvedic and astrological remedy combinations',
+        'Mental health, stress, and emotional wellbeing guidance'
+      ]
+    },
+    vastu: {
+      icon: '🕉️',
+      title: 'Vastu Shastra',
+      body: 'Vastu Shastra is the ancient Vedic science of space and energy flow. Aligning your home or office with cosmic directions brings prosperity, health, and peace.',
+      points: [
+        'Full home or office Vastu analysis — room by room',
+        'Main entrance direction and its impact on fortune',
+        'Kitchen, bedroom, and pooja room placement guidance',
+        'Corrections without major construction — simple remedies',
+        'Business premises Vastu for growth and success',
+        'Online Vastu consultation with floor plan review'
+      ]
+    },
+    gemstone: {
+      icon: '💎',
+      title: 'Gemstone Advice',
+      body: 'Each planet responds to specific gemstones. Wearing the right stone in the right metal on the right finger can dramatically strengthen beneficial planets in your chart.',
+      points: [
+        'Personalized gemstone recommendation based on your Kundali',
+        'Which stones to avoid — wrong gems can be harmful',
+        'Weight, quality, and metal specifications provided',
+        'Finger, day, and time of wearing for maximum benefit',
+        'Ruby, Pearl, Yellow Sapphire, Emerald, Blue Sapphire & more',
+        'Substitute stones for budget-friendly options'
+      ]
+    },
+    puja: {
+      icon: '📿',
+      title: 'Puja & Remedies',
+      body: 'Powerful Vedic rituals, mantras, and yantras prescribed specifically for your chart to pacify malefic planets and strengthen your positive cosmic energies.',
+      points: [
+        'Graha Shanti Puja for specific planetary afflictions',
+        'Mahamrityunjaya, Navagraha, and other sacred pujas',
+        'Mantra prescription with correct count and timing',
+        'Yantra energization and installation guidance',
+        'Rudraksha selection based on planetary needs',
+        'Charity (Daan) items and days recommended per chart'
+      ]
+    },
+    annual: {
+      icon: '🌙',
+      title: 'Annual Predictions',
+      body: 'The Varshaphal (Solar Return) chart reveals the complete story of the coming year — career shifts, relationship milestones, health changes, and financial opportunities.',
+      points: [
+        'Varshaphal chart cast for your birthday each year',
+        'Month-by-month predictions for the entire year',
+        'Key dates to watch — favourable and unfavourable',
+        'Career, love, health, and finance forecast',
+        'Planetary transits (Gochar) impact analysis',
+        'Yearly remedies to maximize positive outcomes'
+      ]
+    }
+  };
+
+  function openModal(key) {
+    const s = services[key];
+    document.getElementById('modalIcon').textContent = s.icon;
+    document.getElementById('modalTitle').textContent = s.title;
+    document.getElementById('modalBody').textContent = s.body;
+    const ul = document.getElementById('modalPoints');
+    ul.innerHTML = s.points.map(p => `<li>${p}</li>`).join('');
+    // Set WhatsApp link with pre-filled message
+    const msg = encodeURIComponent(`Namaskar Pandit Mukesh Joshi ji 🙏\n\nMujhe aapki *${s.title}* service ke baare mein jaankari chahiye aur consultation book karni hai.\n\nKripya samay bataiye. Dhanyawad! ✦`);
+    document.getElementById('modalWhatsApp').href = `https://wa.me/919509672387?text=${msg}`;
+    document.getElementById('serviceModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('serviceModal')) {
+      closeModalBtn();
+    }
+  }
+
+  function closeModalBtn() {
+    document.getElementById('serviceModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = '✦ Message Sent — Jai Shri Ram ✦';
+    btn.style.background = 'linear-gradient(135deg, #2d6a4f, #1b4332)';
+    btn.style.color = '#d8f3dc';
+    setTimeout(() => {
+      btn.textContent = '✦ Send Enquiry ✦';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 4000);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .testimonial-card, .about-inner, .contact-inner').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
